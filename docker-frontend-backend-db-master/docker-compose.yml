@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+    networks:
+      - network-backend
+
+  api:
+    build: ./backend
+    depends_on:
+      - mongo
+    ports:
+      - "4000:3001"
+    networks:
+      - network-backend
+  
+  mongo:
+    image: mongo
+    restart: always
+    volumes: 
+      - mongodb_data:/data/db
+    environment: 
+      MONGO_INITDB_ROOT_USERNAME: username
+      MONGO_INITDB_ROOT_PASSWORD: password
+    # Uncomment following lines if you want to access MongoDB locally
+    # ports:
+    #   - "27017:27017"
+    networks: 
+      - network-backend
+
+networks:
+  network-backend:
+
+volumes: 
+  mongodb_data:
